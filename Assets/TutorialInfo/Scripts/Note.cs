@@ -17,7 +17,9 @@ public class Note : MonoBehaviour
     void Update()
     {
         // 경과 시간으로 위치를 정해서 프레임이 튀어도 도착 시각이 박에서 밀리지 않음
-        float t = (float)((AudioSettings.dspTime - spawnDspTime + syncOffset) / travelTime);
+        // 환경 설정의 싱크 보정값도 더함 (양수면 더 일찍 도착)
+        float userSync = SettingsManager.instance != null ? SettingsManager.instance.SyncOffset : 0f;
+        float t = (float)((AudioSettings.dspTime - spawnDspTime + syncOffset + userSync) / travelTime);
         transform.position = spawnPos + direction * distance * t;
 
         if (transform.position.y <= -5)

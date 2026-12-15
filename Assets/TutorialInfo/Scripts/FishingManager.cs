@@ -6,8 +6,11 @@ public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
 
-    public GameObject startNormalFishingButton;
-    public GameObject startRareFishingButton;
+    // 일시 정지, 환경 설정
+    public GameObject PauseButton;
+    public GameObject SettingButton;
+
+    public GameObject startFishingButton;
     public GameObject shopButton;
     public GameObject homeButton;
 
@@ -31,13 +34,14 @@ public class FishingManager : MonoBehaviour
     [SerializeField] private Sprite[] fishingRodSprites;
     public FishingRodGrade currentFishingRodGrade = FishingRodGrade.Normal;
 
-    public TMP_Text normalBaitCountText;
-    public TMP_Text rareBaitCountText;
+    public TMP_Text baitCountText;
+    public TMP_Text hpText;
     public TMP_Text coinCountText;
     public TMP_Text scoreText;
     
     public int normalBaitCount;
     public int rareBaitCount;
+    public int hp;
     public int coinCount;
     public int score;
 
@@ -52,10 +56,11 @@ public class FishingManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
-        normalBaitCount = 3;
+        normalBaitCount = GameConfiguration.MaxBait;
         rareBaitCount = 1;
-        coinCount = 100;
-        score = 0;
+        hp = GameConfiguration.MaxHp;
+        coinCount = GameConfiguration.StartCoin;
+        score = GameConfiguration.StartScore;
 
         homeButton.gameObject.SetActive(false);
 
@@ -68,18 +73,9 @@ public class FishingManager : MonoBehaviour
     // 낚시 대기 상태로
     public void ResetFishing()
     {
-        if (normalBaitCount <= 0 && rareBaitCount <= 0)
-        {
-            Debug.Log("게임 종료");
-            FinishFishing();
-            
-            return;
-        }
-
         player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
-        startNormalFishingButton.gameObject.SetActive(true);
-        startRareFishingButton.gameObject.SetActive(true);
+        startFishingButton.gameObject.SetActive(true);
         shopButton.gameObject.SetActive(true);
     }
 
@@ -95,8 +91,7 @@ public class FishingManager : MonoBehaviour
         }
 
         player.gameObject.SetActive(true);
-        startNormalFishingButton.gameObject.SetActive(false);
-        startRareFishingButton.gameObject.SetActive(false);
+        startFishingButton.gameObject.SetActive(false);
         shopButton.gameObject.SetActive(true);
 
         UseNormalBait();
@@ -120,8 +115,7 @@ public class FishingManager : MonoBehaviour
         }
 
         player.gameObject.SetActive(true);
-        startNormalFishingButton.gameObject.SetActive(false);
-        startRareFishingButton.gameObject.SetActive(false);
+        startFishingButton.gameObject.SetActive(false);
         shopButton.gameObject.SetActive(true);
 
         UseRareBait();
@@ -196,9 +190,31 @@ public class FishingManager : MonoBehaviour
         tugOfWar.Begin(fishInfo, grade);
     }
 
-    public void FinishFishing()
+    public void FinishFishing(GameEndReason reason)
     {
+        StopAllCoroutines();
+        tugOfWar.Abort();
+        
+        player.gameObject.SetActive(false);
+        gauge.gameObject.SetActive(false);
+        startFishingButton.gameObject.SetActive(false);
+        shopButton.gameObject.SetActive(false);
+
+        // 점수판 set acticve
         homeButton.gameObject.SetActive(true);
+
+        switch (reason)
+        {
+            case GameEndReason.OutOfBait:
+                Debug.Log("미끼를 모두 소진했다냥!");
+                break;
+            case GameEndReason.OutOfHp:
+                Debug.Log("체력이 모두 떨어졌다냥!");
+                break;
+            case GameEndReason.VoluntaryExit:
+                Debug.Log("낚시를 종료하겠다냥!");
+                break;
+        }
     }
 
     // 일반 먹이 획득
@@ -227,6 +243,19 @@ public class FishingManager : MonoBehaviour
     {
         rareBaitCount--;
         UpdateUI();
+    }
+
+    // hp 감소
+    public void LoseHp()
+    {
+        hp--;
+        UpdateUI();
+    }
+
+    // 자발적 게임 종료
+    public void QuitGame()
+    {
+        FinishFishing(GameEndReason.VoluntaryExit);
     }
 
     // 낚싯대 등급 업그레이드
@@ -282,8 +311,8 @@ public class FishingManager : MonoBehaviour
     // UI text 와 실제 변수 값 동기화
     public void UpdateUI()
     {
-        normalBaitCountText.text = normalBaitCount.ToString();
-        rareBaitCountText.text = rareBaitCount.ToString();
+        baitCountText.text = normalBaitCount.ToString();
+        hpText.text = hp.ToString();
         coinCountText.text = coinCount.ToString();
         scoreText.text = score.ToString();
     }

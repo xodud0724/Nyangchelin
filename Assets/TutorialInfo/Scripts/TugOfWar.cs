@@ -9,7 +9,7 @@ public class TugOfWar : MonoBehaviour
     public ResultImageSpawner resultImageSpawner;
     
     public int targetNoteCount = 0; // noteSpawner 로부터 받아옴
-    public int targetMissCount = 5;
+    public int targetMissCount = 3;
     public int targetRoundCount = 3;
 
     private int clearedNoteCount = 0; // round 마다 초기화
@@ -67,8 +67,17 @@ public class TugOfWar : MonoBehaviour
         // 겹친 note 가 없는 경우 => Miss
         if (overlappingNote == null)
         {
+            // hp 점검
+            FishingManager.instance.LoseHp();
+
+            if (FishingManager.instance.hp <= 0)
+            {
+                FishingManager.instance.FinishFishing(GameEndReason.OutOfHp);
+                return;
+            }
+
+            // miss count 점검
             missCount++;
-            // targetMissCount 만큼 miss 시 낚시 실패
             if (missCount >= targetMissCount)
             {
                 FailEnding();
@@ -163,38 +172,48 @@ public class TugOfWar : MonoBehaviour
 
     public void SuccessEnding()
     {
-        catchTrack.Hide();
-
-        isRunning = false;
-        noteSpawner.enabled = false;
-
         fish.Catch();
-
         Debug.Log($"{fishInfo.fishName} 을(를) 낚았다!");
 
-        FishingManager.instance.AddScore(fishInfo.score);
-        FishingManager.instance.ResetFishing(); // 낚시 대기 상태로
-        BGMManager.instance.PlayMainBGM(1);
+        EndSession();
     }
 
     public void FailEnding()
+    {
+        fish.Escape();
+        Debug.Log("물고기를 놓쳤다..");
+
+        EndSession();
+    }
+
+    private void EndSession()
     {
         catchTrack.Hide();
 
         isRunning = false;
         noteSpawner.enabled = false;
 
-        fish.Escape();
-
-        Debug.Log("물고기를 놓쳤다..");
-
         FishingManager.instance.AddScore(fishInfo.score);
         FishingManager.instance.ResetFishing(); // 낚시 대기 상태로
+        BGMManager.instance.PlayMainBGM(1);
+
+        if (FishingManager.instance.normalBaitCount <= 0)
+        {
+            FishingManager.instance.FinishFishing(GameEndReason.OutOfBait);
+        }
+    }
+
+    // 줄다리기 강제 종료
+    public void Abort()
+    {
+        catchTrack.Hide();
+        isRunning = false;
+        noteSpawner.enabled = false;
         BGMManager.instance.PlayMainBGM(1);
     }
 
     // TapGrade 반환
-   public TapGrade GetTapGrade(Vector2 pointPos, Vector2 notePos)
+    public TapGrade GetTapGrade(Vector2 pointPos, Vector2 notePos)
     {
         float distance = Vector2.Distance(pointPos, notePos);
 
