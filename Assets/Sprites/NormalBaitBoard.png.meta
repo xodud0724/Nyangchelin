@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 24b963ebb3fc1824fb8de8edaf44c5d8
+guid: 02fee79611aaf1646b0af5a480a5bf90
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -94,6 +94,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -110,13 +123,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Throw_0
+      name: NormalBaitBoard_0
       rect:
         serializedVersion: 2
-        x: 295
-        y: 263
-        width: 1527
-        height: 1419
+        x: 44
+        y: 101
+        width: 588
+        height: 181
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52581b21a33625548b2f6d4e649d373e
-      internalID: -812057667
+      spriteID: 82a9cb610e8840f4db68c7032091fc95
+      internalID: 1628889971
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 9e792746d866a1246818873012c2493b
+    spriteID: 92168c0ac0775b043951ffb07db1de82
     internalID: 0
     vertices: []
     indices: 
@@ -147,7 +160,7 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Throw_0: -812057667
+      NormalBaitBoard_0: 1628889971
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

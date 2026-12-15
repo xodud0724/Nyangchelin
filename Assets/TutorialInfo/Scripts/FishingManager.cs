@@ -6,8 +6,15 @@ public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
 
-    public GameObject throwButton;
+    public GameObject startNormalFishingButton;
+    public GameObject startRareFishingButton;
+    public GameObject shopButton;
     public GameObject homeButton;
+
+    // 미끼 부족
+    public GameObject notEnoughBaitPopup;
+    public TMP_Text notEnoughBaitText;
+
     public ResultImageSpawner resultImageSpawner;
 
     public Player player;
@@ -19,10 +26,19 @@ public class FishingManager : MonoBehaviour
     public NoteSpawner noteSpawner;
     public BGM bgm;
 
-    public TMP_Text baitCountText;
+    // 낚싯대 설정
+    [SerializeField] private SpriteRenderer fishingRodRenderer;
+    [SerializeField] private Sprite[] fishingRodSprites;
+    public FishingRodGrade currentFishingRodGrade = FishingRodGrade.Normal;
+
+    public TMP_Text normalBaitCountText;
+    public TMP_Text rareBaitCountText;
+    public TMP_Text coinCountText;
     public TMP_Text scoreText;
     
-    public int baitCount;
+    public int normalBaitCount;
+    public int rareBaitCount;
+    public int coinCount;
     public int score;
 
     void Awake()
@@ -36,7 +52,9 @@ public class FishingManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
-        baitCount = 5;
+        normalBaitCount = 3;
+        rareBaitCount = 1;
+        coinCount = 100;
         score = 0;
 
         homeButton.gameObject.SetActive(false);
@@ -44,12 +62,13 @@ public class FishingManager : MonoBehaviour
         UpdateUI();
 
         ResetFishing();
+        ResetFishingRod();
     }
 
     // 낚시 대기 상태로
     public void ResetFishing()
     {
-        if (baitCount <= 0)
+        if (normalBaitCount <= 0 && rareBaitCount <= 0)
         {
             Debug.Log("게임 종료");
             FinishFishing();
@@ -59,19 +78,77 @@ public class FishingManager : MonoBehaviour
 
         player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
-        throwButton.gameObject.SetActive(true);
+        startNormalFishingButton.gameObject.SetActive(true);
+        startRareFishingButton.gameObject.SetActive(true);
+        shopButton.gameObject.SetActive(true);
     }
 
-    // 낚시 시작 상태로 (throwButton click 에서 구현)
-    public void StartFishing()
+    // 낚시 시작 상태로 OnCllick 에 연결
+    public void StartNormalFishing()
     {
-        player.gameObject.SetActive(true);
-        throwButton.gameObject.SetActive(false);
+        // 미끼 개수 부족한 경우
+        if (normalBaitCount <= 0)
+        {
+            ShowNotEnoughBaitPopup();
 
-        UseBait();
+            return;
+        }
+
+        player.gameObject.SetActive(true);
+        startNormalFishingButton.gameObject.SetActive(false);
+        startRareFishingButton.gameObject.SetActive(false);
+        shopButton.gameObject.SetActive(true);
+
+        UseNormalBait();
+
+        // 미끼 등급에 따라 gauge 폭 조정
+        gauge.targetWidth1 = 20f;
+        gauge.targetWidth2 = 16f;
 
         gauge.gameObject.SetActive(true);
         gauge.Begin();
+    }
+
+    public void StartRareFishing()
+    {
+        // 미끼 개수 부족한 경우
+        if (rareBaitCount <= 0)
+        {
+            ShowNotEnoughBaitPopup();
+
+            return;
+        }
+
+        player.gameObject.SetActive(true);
+        startNormalFishingButton.gameObject.SetActive(false);
+        startRareFishingButton.gameObject.SetActive(false);
+        shopButton.gameObject.SetActive(true);
+
+        UseRareBait();
+
+        // 미끼 등급에 따라 gauge 폭 조정
+        gauge.targetWidth1 = 30f;
+        gauge.targetWidth2 = 24f;
+
+        gauge.gameObject.SetActive(true);
+        gauge.Begin();
+    }
+    
+    // 미끼 부족 메시지 출력
+    public void ShowNotEnoughBaitPopup()
+    {
+        if (notEnoughBaitText != null)
+        {
+            notEnoughBaitText.text = "미끼가 부족하다냥...";
+        }
+
+        notEnoughBaitPopup.SetActive(true);
+    }
+
+    // 미끼 부족 메시지 숨김, OnClick 에 연결
+    public void HideNotEnoughBaitPopup()
+    {
+        notEnoughBaitPopup.SetActive(false);
     }
 
     // gauge 결과 등급에 맞는 물고기와 줄다리기 시작
@@ -103,6 +180,8 @@ public class FishingManager : MonoBehaviour
             noteSpawner.maxNoteCount = 4;
         }
 
+        shopButton.gameObject.SetActive(false);
+
         StartCoroutine(ShowResultAndStartTug(grade));
     }
 
@@ -122,10 +201,74 @@ public class FishingManager : MonoBehaviour
         homeButton.gameObject.SetActive(true);
     }
 
-    // 먹이 사용
-    public void UseBait()
+    // 일반 먹이 획득
+    public void AcquireNormalBait()
     {
-        baitCount--;
+        normalBaitCount++;
+        UpdateUI();
+    }
+
+    // 희귀 먹이 획득
+    public void AcquireRareBait()
+    {
+        rareBaitCount++;
+        UpdateUI();
+    }
+
+    // 일반 먹이 사용
+    public void UseNormalBait()
+    {
+        normalBaitCount--;
+        UpdateUI();
+    }
+
+    // 희귀 먹이 사용
+    public void UseRareBait()
+    {
+        rareBaitCount--;
+        UpdateUI();
+    }
+
+    // 낚싯대 등급 업그레이드
+    public void UpgradeFishingRod()
+    {
+        if (currentFishingRodGrade >= FishingRodGrade.Epic)
+        {
+            return;
+        }
+
+        SetFishingRod(currentFishingRodGrade + 1);
+    }
+
+    // 낚싯대 값 세팅
+    public void SetFishingRod(FishingRodGrade newGrade)
+    {
+        currentFishingRodGrade = newGrade;
+
+        // 낚싯대 sprite 교체
+        int index = (int)currentFishingRodGrade;
+        if(fishingRodRenderer != null && index < fishingRodSprites.Length)
+        {
+            fishingRodRenderer.sprite = fishingRodSprites[index];
+        }
+
+        // 낚싯대 등급별 능력치 세부 조정
+    }
+
+    public void ResetFishingRod()
+    {
+        SetFishingRod(FishingRodGrade.Normal);
+    }
+
+    public void EarnCoin(int coinCount)
+    {
+        this.coinCount += coinCount;
+        UpdateUI();
+    }
+
+    public void spendCoin(int coinCount)
+    {
+        this.coinCount -= coinCount;
         UpdateUI();
     }
 
@@ -139,7 +282,9 @@ public class FishingManager : MonoBehaviour
     // UI text 와 실제 변수 값 동기화
     public void UpdateUI()
     {
-        baitCountText.text = baitCount.ToString();
+        normalBaitCountText.text = normalBaitCount.ToString();
+        rareBaitCountText.text = rareBaitCount.ToString();
+        coinCountText.text = coinCount.ToString();
         scoreText.text = score.ToString();
     }
 }
