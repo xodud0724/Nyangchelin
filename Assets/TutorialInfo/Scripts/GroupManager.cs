@@ -8,6 +8,11 @@ public class GroupManager : MonoBehaviour
     public GameObject lobbyGroup;
     public GameObject playGroup;
 
+    void Awake()
+    {
+        instance = this;
+    }
+
     void Start()
     {
         ShowTitle();

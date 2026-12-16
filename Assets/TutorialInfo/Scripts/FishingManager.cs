@@ -7,18 +7,21 @@ public class FishingManager : MonoBehaviour
     public static FishingManager instance;
 
     // 일시 정지, 환경 설정
-    public GameObject PauseButton;
-    public GameObject SettingButton;
+    public GameObject pauseButton;
+    public GameObject settingButton;
 
+    // 낚시 진행 중 필요한 UI
     public GameObject startFishingButton;
     public GameObject shopButton;
-    public GameObject homeButton;
 
     // 미끼 부족
     public GameObject notEnoughBaitPopup;
     public TMP_Text notEnoughBaitText;
 
     public ResultImageSpawner resultImageSpawner;
+
+    // 게임 종료 시 최종 점수 출력
+    public GameObject resultPanel;
 
     public Player player;
     public Gauge gauge;
@@ -38,34 +41,56 @@ public class FishingManager : MonoBehaviour
     public TMP_Text hpText;
     public TMP_Text coinCountText;
     public TMP_Text scoreText;
+    public TMP_Text finalScoreText;
     
-    public int normalBaitCount;
-    public int rareBaitCount;
+    public int baitCount;
     public int hp;
     public int coinCount;
     public int score;
+    public int finalScore;
+
+    // 각종 bool 변수
+    public bool hasStarted = false;
+    public bool hasPurchasedRareBait = false;
+
 
     void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
+        instance = this;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
-        normalBaitCount = GameConfiguration.MaxBait;
-        rareBaitCount = 1;
+        if (hasStarted)
+        {
+            Init();
+        }
+    }
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        hasStarted = true;
+        Init();
+    }
+
+    // 낚시 시작 상태로
+    public void Init()
+    {
+        // 값 초기화
+        baitCount = GameConfiguration.MaxBait;
         hp = GameConfiguration.MaxHp;
         coinCount = GameConfiguration.StartCoin;
         score = GameConfiguration.StartScore;
-
-        homeButton.gameObject.SetActive(false);
-
+        
         UpdateUI();
 
+        // 각종 panel 닫기
+        PauseManager.instance.ClosePauseMenu();
+        SettingsManager.instance.CloseSettings();
+        resultPanel.SetActive(false);
+
+        // 낚시 상태 초기화
         ResetFishing();
         ResetFishingRod();
     }
@@ -75,15 +100,17 @@ public class FishingManager : MonoBehaviour
     {
         player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
-        startFishingButton.gameObject.SetActive(true);
-        shopButton.gameObject.SetActive(true);
+
+        SetButtons(true);
+        
+        hasPurchasedRareBait = false;
     }
 
     // 낚시 시작 상태로 OnCllick 에 연결
-    public void StartNormalFishing()
+    public void StartFishing()
     {
         // 미끼 개수 부족한 경우
-        if (normalBaitCount <= 0)
+        if (baitCount <= 0)
         {
             ShowNotEnoughBaitPopup();
 
@@ -91,38 +118,23 @@ public class FishingManager : MonoBehaviour
         }
 
         player.gameObject.SetActive(true);
-        startFishingButton.gameObject.SetActive(false);
-        shopButton.gameObject.SetActive(true);
 
-        UseNormalBait();
+        SetButtons(false);
+
+        UseBait();
 
         // 미끼 등급에 따라 gauge 폭 조정
-        gauge.targetWidth1 = 20f;
-        gauge.targetWidth2 = 16f;
-
-        gauge.gameObject.SetActive(true);
-        gauge.Begin();
-    }
-
-    public void StartRareFishing()
-    {
-        // 미끼 개수 부족한 경우
-        if (rareBaitCount <= 0)
+        if (hasPurchasedRareBait)
         {
-            ShowNotEnoughBaitPopup();
-
-            return;
+            gauge.targetWidth1 = 30f;
+            gauge.targetWidth2 = 24f;
+            
         }
-
-        player.gameObject.SetActive(true);
-        startFishingButton.gameObject.SetActive(false);
-        shopButton.gameObject.SetActive(true);
-
-        UseRareBait();
-
-        // 미끼 등급에 따라 gauge 폭 조정
-        gauge.targetWidth1 = 30f;
-        gauge.targetWidth2 = 24f;
+        else
+        {
+            gauge.targetWidth1 = 20f;
+            gauge.targetWidth2 = 16f;
+        }
 
         gauge.gameObject.SetActive(true);
         gauge.Begin();
@@ -174,8 +186,6 @@ public class FishingManager : MonoBehaviour
             noteSpawner.maxNoteCount = 4;
         }
 
-        shopButton.gameObject.SetActive(false);
-
         StartCoroutine(ShowResultAndStartTug(grade));
     }
 
@@ -197,11 +207,13 @@ public class FishingManager : MonoBehaviour
         
         player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
-        startFishingButton.gameObject.SetActive(false);
-        shopButton.gameObject.SetActive(false);
 
-        // 점수판 set acticve
-        homeButton.gameObject.SetActive(true);
+        SetButtons(false);
+
+        // 최종 점수 출력
+        finalScore = score;
+        finalScoreText.text = finalScore.ToString();
+        resultPanel.SetActive(true);
 
         switch (reason)
         {
@@ -217,31 +229,24 @@ public class FishingManager : MonoBehaviour
         }
     }
 
+    // button 활성화/비활성화
+    public void SetButtons(bool isActive)
+    {
+        pauseButton.gameObject.SetActive(isActive);
+        startFishingButton.gameObject.SetActive(isActive);
+        shopButton.gameObject.SetActive(isActive);
+    }
+
     // 일반 먹이 획득
-    public void AcquireNormalBait()
+    public void AcquireBait()
     {
-        normalBaitCount++;
-        UpdateUI();
+        hasPurchasedRareBait = true;
     }
 
-    // 희귀 먹이 획득
-    public void AcquireRareBait()
+    // 먹이 사용
+    public void UseBait()
     {
-        rareBaitCount++;
-        UpdateUI();
-    }
-
-    // 일반 먹이 사용
-    public void UseNormalBait()
-    {
-        normalBaitCount--;
-        UpdateUI();
-    }
-
-    // 희귀 먹이 사용
-    public void UseRareBait()
-    {
-        rareBaitCount--;
+        baitCount--;
         UpdateUI();
     }
 
@@ -311,7 +316,7 @@ public class FishingManager : MonoBehaviour
     // UI text 와 실제 변수 값 동기화
     public void UpdateUI()
     {
-        baitCountText.text = normalBaitCount.ToString();
+        baitCountText.text = baitCount.ToString();
         hpText.text = hp.ToString();
         coinCountText.text = coinCount.ToString();
         scoreText.text = score.ToString();

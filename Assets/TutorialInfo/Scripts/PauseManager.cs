@@ -2,11 +2,18 @@ using UnityEngine;
 
 public class PauseManager : MonoBehaviour
 {
+    public static PauseManager instance;
+
     public GameObject PauseButton;
 
     public GameObject ContinueButton;
     public GameObject SettingsButton;
     public GameObject QuitButton;
+
+    void Awake()
+    {
+        instance = this;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -43,6 +50,6 @@ public class PauseManager : MonoBehaviour
 
     public void Quit()
     {
-        ClosePauseMenu();
+        GroupManager.instance.ShowLobby();
     }
 }

@@ -8,16 +8,17 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private GameObject confirmPopup;
     [SerializeField] private GameObject getItemPopup;
+    [SerializeField] private GameObject maxRareBaitPopup;
     [SerializeField] private GameObject maxFishingGradePopup;
     [SerializeField] private GameObject notEnoughCoinPopup;
 
     [SerializeField] private TMP_Text confirmText;
     [SerializeField] private TMP_Text getItemText;
+    [SerializeField] private TMP_Text maxRareBaitText;
     [SerializeField] private TMP_Text maxFishingGradeText;
     [SerializeField] private TMP_Text notEnoughCoinText;
 
     [SerializeField] private Item[] items;
-    [SerializeField] private TMP_Text normalBaitPriceText;
     [SerializeField] private TMP_Text rareBaitPriceText;
     [SerializeField] private TMP_Text fishingRodPriceText;
 
@@ -39,7 +40,6 @@ public class ShopManager : MonoBehaviour
         HidePopups();
 
         // 아이템 가격 세팅
-        normalBaitPriceText.text = items[(int)ItemType.NormalBait].price.ToString();
         rareBaitPriceText.text = items[(int)ItemType.RareBait].price.ToString();
         fishingRodPriceText.text = items[(int)ItemType.FishingRod].price.ToString();
     }
@@ -56,13 +56,6 @@ public class ShopManager : MonoBehaviour
         shopPanel.SetActive(false);
         
         HidePopups();
-    }
-
-    // 일반 미끼 구매 창 띄우기, OnClick 에 연결
-    public void TouchNormalBait()
-    {
-        currentItem = items[(int)ItemType.NormalBait];
-        ShowConfirmPopup();
     }
 
     // 희귀 미끼 구매 창 띄우기, OnClick 에 연결
@@ -102,9 +95,19 @@ public class ShopManager : MonoBehaviour
     // 구매 확정, OnClick 에 연결
     public void TryPurchase()
     {   
+        // 희귀 미끼 구매했으면 구매 취소
+        bool hasPurchased = FishingManager.instance.hasPurchasedRareBait;
+        if (currentItem.type == ItemType.RareBait && hasPurchased)
+        {
+            confirmPopup.SetActive(false);
+            ShowMaxRareBaitPopup();
+
+            return;
+        }
+
         // 낚싯대 등급 epic 이면 구매 취소
         FishingRodGrade currentFishingRodGrade = FishingManager.instance.currentFishingRodGrade;
-        if (currentFishingRodGrade == FishingRodGrade.Epic && currentItem.type == ItemType.FishingRod)
+        if (currentItem.type == ItemType.FishingRod && currentFishingRodGrade == FishingRodGrade.Epic)
         {
             confirmPopup.SetActive(false);
             ShowMaxFishingRodGradePopup();
@@ -130,13 +133,9 @@ public class ShopManager : MonoBehaviour
     {
         FishingManager.instance.spendCoin(item.price);
 
-        if (item.type == ItemType.NormalBait)
+        if (item.type == ItemType.RareBait)
         {
-            FishingManager.instance.AcquireNormalBait();
-        }
-        else if(item.type == ItemType.RareBait)
-        {
-            FishingManager.instance.AcquireRareBait();
+            FishingManager.instance.AcquireBait();
         }
         // 낚싯대 업그레이드
         else if (item.type == ItemType.FishingRod)
@@ -172,6 +171,23 @@ public class ShopManager : MonoBehaviour
         getItemPopup.SetActive(false);
     }
     
+    // 희귀 미끼 구매 이력 메시지 출력
+    public void ShowMaxRareBaitPopup()
+    {
+        if (maxRareBaitText != null)
+        {
+            maxRareBaitText.text = "이미 구매했다냥!";
+        }
+
+        maxRareBaitPopup.SetActive(true);
+    }
+
+    // 희귀 미끼 구매 이력 메시지 숨김, OnClick 에 연결
+    public void HideMaxRareBaitPopup()
+    {
+        maxRareBaitPopup.SetActive(false);
+    }
+
     // 낚싯대 등급 최대 메시지 출력
     public void ShowMaxFishingRodGradePopup()
     {

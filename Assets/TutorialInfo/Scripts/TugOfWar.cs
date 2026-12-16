@@ -197,7 +197,7 @@ public class TugOfWar : MonoBehaviour
         FishingManager.instance.ResetFishing(); // 낚시 대기 상태로
         BGMManager.instance.PlayMainBGM(1);
 
-        if (FishingManager.instance.normalBaitCount <= 0)
+        if (FishingManager.instance.baitCount <= 0)
         {
             FishingManager.instance.FinishFishing(GameEndReason.OutOfBait);
         }
