@@ -13,7 +13,7 @@ public class NoteSpawner : MonoBehaviour
 
     [SerializeField] private AudioSource soundEffect;
     [SerializeField] private double soundEffectOffset1 = 0.2;
-    [SerializeField] private double soundEffectOffset2 = 0.08;
+    [SerializeField] private double soundEffectOffset2 = 0.02;
 
     // 물고기 grade 에 따라 조정되는 변수 3개
     public int slotCount; // note 생성 구간 (2초)을 나눈 슬롯 수 (4 또는 8)
@@ -69,10 +69,13 @@ public class NoteSpawner : MonoBehaviour
         double now = AudioSettings.dspTime;
         double spawnTime = roundStartDspTime + pattern[patternIndex] * slotLength;
 
+        // 환경 설정의 싱크 값 (양수면 효과음을 더 일찍 재생)
+        double syncOffset = SettingsManager.instance != null ? SettingsManager.instance.SyncOffset : 0;
+
         // spawn 직전에 효과음 재생 예약
         if (!soundEffectScheduled && now >= spawnTime - soundEffectOffset1)
         {
-            soundEffect.PlayScheduled(spawnTime - soundEffectOffset2);
+            soundEffect.PlayScheduled(spawnTime - (soundEffectOffset2 + syncOffset));
             soundEffectScheduled = true;
         }
 

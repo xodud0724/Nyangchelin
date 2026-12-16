@@ -6,16 +6,22 @@ public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
 
-    public GameObject startNormalFishingButton;
-    public GameObject startRareFishingButton;
+    // 일시 정지, 환경 설정
+    public GameObject pauseButton;
+    public GameObject settingButton;
+
+    // 낚시 진행 중 필요한 UI
+    public GameObject startFishingButton;
     public GameObject shopButton;
-    public GameObject homeButton;
 
     // 미끼 부족
     public GameObject notEnoughBaitPopup;
     public TMP_Text notEnoughBaitText;
 
     public ResultImageSpawner resultImageSpawner;
+
+    // 게임 종료 시 최종 점수 출력
+    public GameObject resultPanel;
 
     public Player player;
     public Gauge gauge;
@@ -31,36 +37,60 @@ public class FishingManager : MonoBehaviour
     [SerializeField] private Sprite[] fishingRodSprites;
     public FishingRodGrade currentFishingRodGrade = FishingRodGrade.Normal;
 
-    public TMP_Text normalBaitCountText;
-    public TMP_Text rareBaitCountText;
+    public TMP_Text baitCountText;
+    public TMP_Text hpText;
     public TMP_Text coinCountText;
     public TMP_Text scoreText;
+    public TMP_Text finalScoreText;
     
-    public int normalBaitCount;
-    public int rareBaitCount;
+    public int baitCount;
+    public int hp;
     public int coinCount;
     public int score;
+    public int finalScore;
+
+    // 각종 bool 변수
+    public bool hasStarted = false;
+    public bool hasPurchasedRareBait = false;
+
 
     void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
+        instance = this;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
-        normalBaitCount = 3;
-        rareBaitCount = 1;
-        coinCount = 100;
-        score = 0;
+        if (hasStarted)
+        {
+            Init();
+        }
+    }
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        hasStarted = true;
+        Init();
+    }
 
-        homeButton.gameObject.SetActive(false);
-
+    // 낚시 시작 상태로
+    public void Init()
+    {
+        // 값 초기화
+        baitCount = GameConfiguration.MaxBait;
+        hp = GameConfiguration.MaxHp;
+        coinCount = GameConfiguration.StartCoin;
+        score = GameConfiguration.StartScore;
+        
         UpdateUI();
 
+        // 각종 panel 닫기
+        PauseManager.instance.ClosePauseMenu();
+        SettingsManager.instance.CloseSettings();
+        resultPanel.SetActive(false);
+
+        // 낚시 상태 초기화
         ResetFishing();
         ResetFishingRod();
     }
@@ -68,26 +98,19 @@ public class FishingManager : MonoBehaviour
     // 낚시 대기 상태로
     public void ResetFishing()
     {
-        if (normalBaitCount <= 0 && rareBaitCount <= 0)
-        {
-            Debug.Log("게임 종료");
-            FinishFishing();
-            
-            return;
-        }
-
         player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
-        startNormalFishingButton.gameObject.SetActive(true);
-        startRareFishingButton.gameObject.SetActive(true);
-        shopButton.gameObject.SetActive(true);
+
+        SetButtons(true);
+        
+        hasPurchasedRareBait = false;
     }
 
     // 낚시 시작 상태로 OnCllick 에 연결
-    public void StartNormalFishing()
+    public void StartFishing()
     {
         // 미끼 개수 부족한 경우
-        if (normalBaitCount <= 0)
+        if (baitCount <= 0)
         {
             ShowNotEnoughBaitPopup();
 
@@ -95,40 +118,23 @@ public class FishingManager : MonoBehaviour
         }
 
         player.gameObject.SetActive(true);
-        startNormalFishingButton.gameObject.SetActive(false);
-        startRareFishingButton.gameObject.SetActive(false);
-        shopButton.gameObject.SetActive(true);
 
-        UseNormalBait();
+        SetButtons(false);
+
+        UseBait();
 
         // 미끼 등급에 따라 gauge 폭 조정
-        gauge.targetWidth1 = 20f;
-        gauge.targetWidth2 = 16f;
-
-        gauge.gameObject.SetActive(true);
-        gauge.Begin();
-    }
-
-    public void StartRareFishing()
-    {
-        // 미끼 개수 부족한 경우
-        if (rareBaitCount <= 0)
+        if (hasPurchasedRareBait)
         {
-            ShowNotEnoughBaitPopup();
-
-            return;
+            gauge.targetWidth1 = 30f;
+            gauge.targetWidth2 = 24f;
+            
         }
-
-        player.gameObject.SetActive(true);
-        startNormalFishingButton.gameObject.SetActive(false);
-        startRareFishingButton.gameObject.SetActive(false);
-        shopButton.gameObject.SetActive(true);
-
-        UseRareBait();
-
-        // 미끼 등급에 따라 gauge 폭 조정
-        gauge.targetWidth1 = 30f;
-        gauge.targetWidth2 = 24f;
+        else
+        {
+            gauge.targetWidth1 = 20f;
+            gauge.targetWidth2 = 16f;
+        }
 
         gauge.gameObject.SetActive(true);
         gauge.Begin();
@@ -180,8 +186,6 @@ public class FishingManager : MonoBehaviour
             noteSpawner.maxNoteCount = 4;
         }
 
-        shopButton.gameObject.SetActive(false);
-
         StartCoroutine(ShowResultAndStartTug(grade));
     }
 
@@ -196,37 +200,67 @@ public class FishingManager : MonoBehaviour
         tugOfWar.Begin(fishInfo, grade);
     }
 
-    public void FinishFishing()
+    public void FinishFishing(GameEndReason reason)
     {
-        homeButton.gameObject.SetActive(true);
+        StopAllCoroutines();
+        tugOfWar.Abort();
+        
+        player.gameObject.SetActive(false);
+        gauge.gameObject.SetActive(false);
+
+        SetButtons(false);
+
+        // 최종 점수 출력
+        finalScore = score;
+        finalScoreText.text = finalScore.ToString();
+        resultPanel.SetActive(true);
+
+        switch (reason)
+        {
+            case GameEndReason.OutOfBait:
+                Debug.Log("미끼를 모두 소진했다냥!");
+                break;
+            case GameEndReason.OutOfHp:
+                Debug.Log("체력이 모두 떨어졌다냥!");
+                break;
+            case GameEndReason.VoluntaryExit:
+                Debug.Log("낚시를 종료하겠다냥!");
+                break;
+        }
+    }
+
+    // button 활성화/비활성화
+    public void SetButtons(bool isActive)
+    {
+        pauseButton.gameObject.SetActive(isActive);
+        startFishingButton.gameObject.SetActive(isActive);
+        shopButton.gameObject.SetActive(isActive);
     }
 
     // 일반 먹이 획득
-    public void AcquireNormalBait()
+    public void AcquireBait()
     {
-        normalBaitCount++;
+        hasPurchasedRareBait = true;
+    }
+
+    // 먹이 사용
+    public void UseBait()
+    {
+        baitCount--;
         UpdateUI();
     }
 
-    // 희귀 먹이 획득
-    public void AcquireRareBait()
+    // hp 감소
+    public void LoseHp()
     {
-        rareBaitCount++;
+        hp--;
         UpdateUI();
     }
 
-    // 일반 먹이 사용
-    public void UseNormalBait()
+    // 자발적 게임 종료
+    public void QuitGame()
     {
-        normalBaitCount--;
-        UpdateUI();
-    }
-
-    // 희귀 먹이 사용
-    public void UseRareBait()
-    {
-        rareBaitCount--;
-        UpdateUI();
+        FinishFishing(GameEndReason.VoluntaryExit);
     }
 
     // 낚싯대 등급 업그레이드
@@ -282,8 +316,8 @@ public class FishingManager : MonoBehaviour
     // UI text 와 실제 변수 값 동기화
     public void UpdateUI()
     {
-        normalBaitCountText.text = normalBaitCount.ToString();
-        rareBaitCountText.text = rareBaitCount.ToString();
+        baitCountText.text = baitCount.ToString();
+        hpText.text = hp.ToString();
         coinCountText.text = coinCount.ToString();
         scoreText.text = score.ToString();
     }
