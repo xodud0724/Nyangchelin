@@ -8,6 +8,7 @@ public class SettingsManager : MonoBehaviour
 
     public GameObject settingPanel;
 
+    // 사운드 조절, 싱크 조절
     public Slider soundVolumeSlider;
     public Slider syncSlider;
     public TMP_Text volumeText;
