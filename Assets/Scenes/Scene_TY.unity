@@ -1053,6 +1053,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 252098671}
   m_CullTransparentMesh: 1
+--- !u!1 &269903167
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 269903168}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &269903168
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 269903167}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1496492306}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &290930791
 GameObject:
   m_ObjectHideFlags: 0
@@ -1140,7 +1171,7 @@ GameObject:
   - component: {fileID: 310488398}
   - component: {fileID: 310488397}
   m_Layer: 0
-  m_Name: DimPanel2
+  m_Name: DimPanel3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1431,7 +1462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseManager
   PauseButton: {fileID: 418373354}
-  dimPanel1: {fileID: 2121630168}
+  dimPanel2: {fileID: 2121630168}
   ContinueButton: {fileID: 1741001973}
   SettingsButton: {fileID: 1519595875}
   QuitButton: {fileID: 1075510502}
@@ -2301,7 +2332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   shopPanel: {fileID: 1110291639}
-  dimPanel2: {fileID: 310488396}
+  dimPanel3: {fileID: 310488396}
   confirmPopup: {fileID: 1254383626}
   getItemPopup: {fileID: 1399156034}
   maxRareBaitPopup: {fileID: 252098671}
@@ -3283,9 +3314,9 @@ MonoBehaviour:
   rhythmBGMs:
   - clip: {fileID: 8300000, guid: 40289793a97428d4ea75cbb40367bb1e, type: 3}
     bpm: 120
-  - clip: {fileID: 8300000, guid: 40289793a97428d4ea75cbb40367bb1e, type: 3}
+  - clip: {fileID: 8300000, guid: f0f69084b1677c041b7a6cc8b6219600, type: 3}
     bpm: 120
-  - clip: {fileID: 8300000, guid: 40289793a97428d4ea75cbb40367bb1e, type: 3}
+  - clip: {fileID: 8300000, guid: f0f69084b1677c041b7a6cc8b6219600, type: 3}
     bpm: 120
   - clip: {fileID: 8300000, guid: 40289793a97428d4ea75cbb40367bb1e, type: 3}
     bpm: 120
@@ -6473,7 +6504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1365138545
 Transform:
   m_ObjectHideFlags: 0
@@ -7898,7 +7929,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1496492306
 Transform:
   m_ObjectHideFlags: 0
@@ -7925,6 +7956,7 @@ Transform:
   - {fileID: 449468840}
   - {fileID: 890100465}
   - {fileID: 876938358}
+  - {fileID: 269903168}
   - {fileID: 376108530}
   - {fileID: 1524072555}
   m_Father: {fileID: 0}
@@ -11089,7 +11121,7 @@ GameObject:
   - component: {fileID: 2121630171}
   - component: {fileID: 2121630170}
   m_Layer: 0
-  m_Name: DimPanel1
+  m_Name: DimPanel2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11236,6 +11268,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1885001353}
   - {fileID: 452246777}
+  - {fileID: 1306811251}
   - {fileID: 818891880}
   - {fileID: 1156419405}
   - {fileID: 746256481}
@@ -11243,5 +11276,4 @@ SceneRoots:
   - {fileID: 1015186459}
   - {fileID: 1365138545}
   - {fileID: 1496492306}
-  - {fileID: 1306811251}
   - {fileID: 1589405469}

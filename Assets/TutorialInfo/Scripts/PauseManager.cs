@@ -6,7 +6,7 @@ public class PauseManager : MonoBehaviour
 
     // 일시 정지 시, 다른 곳 터치를 막아주는 dim panel
     public GameObject PauseButton;
-    public GameObject dimPanel1;
+    public GameObject dimPanel2;
 
     public GameObject ContinueButton;
     public GameObject SettingsButton;
@@ -26,7 +26,7 @@ public class PauseManager : MonoBehaviour
     // 일시정지 메뉴 open, OnClick 에 연결
     public void OpenPauseMenu()
     {
-        dimPanel1.SetActive(true);
+        dimPanel2.SetActive(true);
 
         ContinueButton.SetActive(true);
         SettingsButton.SetActive(true);
@@ -40,7 +40,7 @@ public class PauseManager : MonoBehaviour
         SettingsButton.SetActive(false);
         QuitButton.SetActive(false);
 
-        dimPanel1.SetActive(false);
+        dimPanel2.SetActive(false);
     }
 
     public void Continue()
