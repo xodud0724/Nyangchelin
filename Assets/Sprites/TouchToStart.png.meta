@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2c40068b857d8644596baf5e8a98c852
+guid: b52befb03bbf4964c86ae667aa8e5ef4
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -94,6 +94,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -113,10 +126,10 @@ TextureImporter:
       name: TouchToStart_0
       rect:
         serializedVersion: 2
-        x: 95
-        y: 108
-        width: 478
-        height: 156
+        x: 333
+        y: 441
+        width: 2031
+        height: 621
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52817d3f1e4c7984baf151cdd0d73766
-      internalID: 452851618
+      spriteID: 6c231c61be79a2545a350010a741c8e4
+      internalID: -1024213298
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 03a128bcbd3ee574d9a75bcb9c5d164b
+    spriteID: 664dfb3ae6a58e54fa83e98b02f030d4
     internalID: 0
     vertices: []
     indices: 
@@ -147,7 +160,7 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      TouchToStart_0: 452851618
+      TouchToStart_0: -1024213298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

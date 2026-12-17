@@ -10,12 +10,6 @@ public class Fish : MonoBehaviour
 
     public SpriteRenderer spriteRenderer;
     public Sprite[] trashSprite;
-    
-    
-    private float minSpawnAngle = -160f;
-    private float maxSpawnAngle = -20f;
-    private float minSpawnDist = 3f;
-    private float maxSpawnDist = 8f;
 
     private float jumpHeight = 2f;
     private float jumpTime = 1f;
@@ -24,14 +18,9 @@ public class Fish : MonoBehaviour
     {
         spriteRenderer.sprite = info.sprite;
 
-        float randomAngle = (Random.Range(0, 2) == 0) ? Random.Range(minSpawnAngle, -140f) : Random.Range(-40f, maxSpawnAngle);
-        float rad = randomAngle * Mathf.Deg2Rad;
-        Vector2 spawnDir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-
-        float randomDist = Random.Range(minSpawnDist, maxSpawnDist);
-        Vector2 spawnOffset = spawnDir * randomDist;
-
-        transform.position = new Vector2(fishingRodTip.position.x + spawnOffset.x, fishingRodTip.position.y + spawnOffset.y);
+        float positionX = Random.Range(3f, 7f);
+        float positionY = Random.Range(-3f, -2f);
+        transform.position = new Vector2(positionX, positionY);
 
         gameObject.SetActive(true);
         spriteRenderer.enabled = false; // 물 안에 있음

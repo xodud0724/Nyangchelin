@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Note : MonoBehaviour
 {
-    public CatchPoint catchPoint;
-
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite[] noteSprites;
     [SerializeField] private float syncOffset = 0.1f;
@@ -28,9 +26,6 @@ public class Note : MonoBehaviour
 
     public void Init(CatchPoint point, Vector2 targetPos, double spawnDspTime, float travelTime)
     {
-        // 지금은 필요 없음
-        catchPoint = point;
-
         spawnPos = transform.position;
         this.spawnDspTime = spawnDspTime;
         this.travelTime = travelTime;
