@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7b4ea27f82929a24097ef0f73839f090
+guid: 9db4de9a2faab4e45a72ab41df784d2b
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -94,6 +94,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -110,13 +123,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Note_up
+      name: Trash_1_0
       rect:
         serializedVersion: 2
-        x: 56
-        y: 643
-        width: 651
-        height: 739
+        x: 1173
+        y: 362
+        width: 1656
+        height: 2276
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,74 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3c064b3b61107741925bce78109d5e3
-      internalID: 1603004295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Note_down
-      rect:
-        serializedVersion: 2
-        x: 733
-        y: 169
-        width: 640
-        height: 719
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fcab4a3730d160d4ab16cb4c0d1a37ba
-      internalID: 90655394
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Note_left
-      rect:
-        serializedVersion: 2
-        x: 1405
-        y: 753
-        width: 651
-        height: 570
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2ff009374d5993444ae025aa3b0414e6
-      internalID: -818833015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Note_right
-      rect:
-        serializedVersion: 2
-        x: 2055
-        y: 169
-        width: 658
-        height: 577
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60a475695f601e141b8fb7618d8fb6ad
-      internalID: -1307821522
+      spriteID: 34968c2a5e6d1244cbb200b732577606
+      internalID: 108724813
       vertices: []
       indices: 
       edges: []
@@ -201,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 570adb0efa49f9f41889976784830eaa
+    spriteID: c401db674efb36942a256f89ac88db72
     internalID: 0
     vertices: []
     indices: 
@@ -213,10 +160,7 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Note_down: 90655394
-      Note_left: -818833015
-      Note_right: -1307821522
-      Note_up: 1603004295
+      Trash_1_0: 108724813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

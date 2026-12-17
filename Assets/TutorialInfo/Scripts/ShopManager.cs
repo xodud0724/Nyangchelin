@@ -23,6 +23,7 @@ public class ShopManager : MonoBehaviour
 
     [SerializeField] private Item[] items;
     [SerializeField] private TMP_Text rareBaitPriceText;
+    [SerializeField] private TMP_Text hpPotionPriceText;
     [SerializeField] private TMP_Text fishingRodPriceText;
 
     private Item currentItem;
@@ -44,6 +45,7 @@ public class ShopManager : MonoBehaviour
 
         // 아이템 가격 세팅
         rareBaitPriceText.text = items[(int)ItemType.RareBait].price.ToString();
+        hpPotionPriceText.text = items[(int)ItemType.HpPotion].price.ToString();
         fishingRodPriceText.text = items[(int)ItemType.FishingRod].price.ToString();
     }
 
@@ -67,6 +69,13 @@ public class ShopManager : MonoBehaviour
     public void TouchRareBait()
     {
         currentItem = items[(int)ItemType.RareBait];
+        ShowConfirmPopup();
+    }
+
+    // 체력 물약 구매 창 띄우기, OnClick 에 연결
+    public void TouchHpPotion()
+    {
+        currentItem = items[(int)ItemType.HpPotion];
         ShowConfirmPopup();
     }
     
@@ -100,7 +109,7 @@ public class ShopManager : MonoBehaviour
     // 구매 확정, OnClick 에 연결
     public void TryPurchase()
     {   
-        // 희귀 미끼 구매했으면 구매 취소
+        // 희귀 미끼 구매한 상태라면 구매 취소
         bool hasPurchased = FishingManager.instance.hasPurchasedRareBait;
         if (currentItem.type == ItemType.RareBait && hasPurchased)
         {
@@ -138,9 +147,15 @@ public class ShopManager : MonoBehaviour
     {
         FishingManager.instance.spendCoin(item.price);
 
+        // 희귀 먹이 적용
         if (item.type == ItemType.RareBait)
         {
             FishingManager.instance.AcquireBait();
+        }
+        // 체력 회복
+        else if (item.type == ItemType.HpPotion)
+        {
+            FishingManager.instance.Heal();
         }
         // 낚싯대 업그레이드
         else if (item.type == ItemType.FishingRod)

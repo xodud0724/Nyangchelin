@@ -1,12 +1,9 @@
 public static class GameConfiguration
 {
     public const int MaxBait = 5;
-    public const int MaxHp = 10;
-    public const int StartCoin = 100;
+    public const int MaxHp = 7;
+    public const int StartCoin = 1000;
     public const int StartScore = 0;
-
-    // 임시: TapGrade(Bad=1, Good=2, Perfect=3) 인덱스로 코인 지급 (등급 산출 단계에서 교체)
-    public static readonly int[] CoinByGrade = { 0, 200, 350, 600 };
 }
 
 public enum TapGrade
@@ -17,17 +14,18 @@ public enum TapGrade
     Perfect = 3
 }
 
+public enum ItemType
+{
+    RareBait = 0,
+    HpPotion = 1,
+    FishingRod = 2
+}
+
 public enum FishingRodGrade
 {
     Normal = 0,
     Rare = 1,
     Epic = 2
-}
-
-public enum ItemType
-{
-    RareBait = 0,
-    FishingRod = 1
 }
 
 [System.Serializable]

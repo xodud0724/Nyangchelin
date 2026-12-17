@@ -118,12 +118,12 @@ public class TugOfWar : MonoBehaviour
         // target 변수 초기화
         if (grade == TapGrade.Perfect)
         {
-            targetMissCount = 5;
+            targetMissCount = 3;
             targetRoundCount = 9;
         }
         else if (grade == TapGrade.Good)
         {
-            targetMissCount = 5;
+            targetMissCount = 3;
             targetRoundCount = 9;
         }
         else if (grade == TapGrade.Bad)
@@ -137,7 +137,7 @@ public class TugOfWar : MonoBehaviour
         clearedNoteCount = 0;
         clearedRoundCount = 0;
 
-        float totalDistance = Vector3.Distance(fish.transform.position, pullTarget.position);
+        float totalDistance = Mathf.Abs(pullTarget.position.x - fish.transform.position.x);
         pullStep = totalDistance / targetRoundCount;
 
         isRunning = true;
@@ -176,11 +176,9 @@ public class TugOfWar : MonoBehaviour
         clearedRoundCount++;
 
         // 내 쪽으로 1/targetRoundCount 만큼 끌려옴
-        fish.transform.position = Vector3.MoveTowards(
-            fish.transform.position, 
-            pullTarget.position, 
-            pullStep
-        );
+        Vector3 pos = fish.transform.position;
+        pos.x = Mathf.MoveTowards(pos.x, pullTarget.position.x, pullStep);
+        fish.transform.position = pos;
 
         // targetRoundCount 번 성공하면 즉시 승리
         if (clearedRoundCount >= targetRoundCount)
@@ -213,6 +211,7 @@ public class TugOfWar : MonoBehaviour
         noteSpawner.enabled = false;
 
         FishingManager.instance.AddScore(fishInfo.score);
+        FishingManager.instance.EarnCoin(fishInfo.coin);
         FishingManager.instance.ResetFishing(); // 낚시 대기 상태로
         BGMManager.instance.PlayMainBGM(1);
 

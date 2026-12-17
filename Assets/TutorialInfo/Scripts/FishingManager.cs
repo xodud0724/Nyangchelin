@@ -23,7 +23,6 @@ public class FishingManager : MonoBehaviour
     // 게임 종료 시 최종 점수 출력
     public GameObject resultPanel;
 
-    public Player player;
     public Gauge gauge;
     public Fish fish;
     public FishData fishData;
@@ -98,7 +97,6 @@ public class FishingManager : MonoBehaviour
     // 낚시 대기 상태로
     public void ResetFishing()
     {
-        player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
 
         SetButtons(true);
@@ -116,8 +114,6 @@ public class FishingManager : MonoBehaviour
 
             return;
         }
-
-        player.gameObject.SetActive(true);
 
         SetButtons(false);
 
@@ -205,7 +201,6 @@ public class FishingManager : MonoBehaviour
         StopAllCoroutines();
         tugOfWar.Abort();
         
-        player.gameObject.SetActive(false);
         gauge.gameObject.SetActive(false);
 
         SetButtons(false);
@@ -250,7 +245,14 @@ public class FishingManager : MonoBehaviour
         UpdateUI();
     }
 
-    // hp 감소
+    // 체력 증가
+    public void Heal()
+    {
+        hp++;
+        UpdateUI();
+    }
+
+    // 체력 감소
     public void LoseHp()
     {
         hp--;
@@ -309,7 +311,10 @@ public class FishingManager : MonoBehaviour
     // 점수 추가
     public void AddScore(int fishScore)
     {
-        score += fishScore;
+        float scoreMultiplier = ((int)currentFishingRodGrade + 2) / 2f;
+        float multipliedScore = fishScore * scoreMultiplier;
+
+        score += (int)multipliedScore;
         UpdateUI();
     }
 

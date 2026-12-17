@@ -9,6 +9,7 @@ public class FishData : MonoBehaviour
         public TapGrade grade;
         public string fishName;
         public int score;
+        public int coin;
         public string description;
         public Sprite sprite;
     }
