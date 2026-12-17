@@ -7,7 +7,7 @@ public class ShopManager : MonoBehaviour
 
     // 상점 보여주는 shop panel, 다른 곳 터치를 막아주는 dim panel
     [SerializeField] private GameObject shopPanel;
-    [SerializeField] private GameObject dimPanel2;
+    [SerializeField] private GameObject dimPanel3;
 
     [SerializeField] private GameObject confirmPopup;
     [SerializeField] private GameObject getItemPopup;
@@ -50,7 +50,7 @@ public class ShopManager : MonoBehaviour
     // 상점 열기, Onclick 에 연결
     public void OpenShop()
     {
-        dimPanel2.SetActive(true);
+        dimPanel3.SetActive(true);
         shopPanel.SetActive(true);
     }
 
@@ -60,7 +60,7 @@ public class ShopManager : MonoBehaviour
         HidePopups();
 
         shopPanel.SetActive(false);
-        dimPanel2.SetActive(false);
+        dimPanel3.SetActive(false);
     }
 
     // 희귀 미끼 구매 창 띄우기, OnClick 에 연결

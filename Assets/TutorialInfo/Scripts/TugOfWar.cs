@@ -8,13 +8,15 @@ public class TugOfWar : MonoBehaviour
     public NoteSpawner noteSpawner;
     public ResultImageSpawner resultImageSpawner;
     
-    public int targetNoteCount = 0; // noteSpawner 로부터 받아옴
-    public int targetMissCount = 3;
-    public int targetRoundCount = 3;
+    // tug of war 마다 초기화
+    public int targetMissCount = 0;
+    public int targetRoundCount = 0;
+    private int missCount = 0;
+    private int clearedRoundCount = 0;
 
-    private int clearedNoteCount = 0; // round 마다 초기화
-    private int missCount = 0; // tug of war 마다 초기화
-    private int clearedRoundCount = 0; // tug of war 마다 초기화
+    // round 마다 초기화
+    public int targetNoteCount = 0; // noteSpawner 로부터 받아옴
+    private int clearedNoteCount = 0;
     
 
     [SerializeField] private Transform pullTarget; // 물고기가 끌려가는 곳 (낚싯대 모서리)
@@ -113,9 +115,26 @@ public class TugOfWar : MonoBehaviour
         int rhythmIndex = (int)grade - 1;
         BGMManager.instance.PlayRhythm(rhythmIndex);
 
+        // target 변수 초기화
+        if (grade == TapGrade.Perfect)
+        {
+            targetMissCount = 5;
+            targetRoundCount = 9;
+        }
+        else if (grade == TapGrade.Good)
+        {
+            targetMissCount = 5;
+            targetRoundCount = 9;
+        }
+        else if (grade == TapGrade.Bad)
+        {
+            targetMissCount = 3;
+            targetRoundCount = 4;
+        }
+
         // count 변수 초기화
-        clearedNoteCount = 0;
         missCount = 0;
+        clearedNoteCount = 0;
         clearedRoundCount = 0;
 
         float totalDistance = Vector3.Distance(fish.transform.position, pullTarget.position);

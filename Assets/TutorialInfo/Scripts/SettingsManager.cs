@@ -6,8 +6,9 @@ public class SettingsManager : MonoBehaviour
 {
     public static SettingsManager instance;
 
+    // 설정 보여주는 settings panel, 다른 곳 터치를 막아주는 dim panel
     public GameObject settingPanel;
-
+    
     // 사운드 조절, 싱크 조절
     public Slider soundVolumeSlider;
     public Slider syncSlider;

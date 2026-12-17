@@ -166,7 +166,7 @@ public class FishingManager : MonoBehaviour
         fishInfo = fishData.GetRandomInfo(grade);
         fish.Spawn(fishInfo);
 
-        // 물고기 grade 에 따라 변수 3개 조정
+        // 물고기 grade 에 따라 변수 5개 조정
         if (grade == TapGrade.Perfect)
         {
             noteSpawner.slotCount = 8;
