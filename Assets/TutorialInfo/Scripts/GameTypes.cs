@@ -2,7 +2,7 @@ public static class GameConfiguration
 {
     public const int MaxBait = 5;
     public const int MaxHp = 7;
-    public const int StartCoin = 1000;
+    public const int StartCoin = 100;
     public const int StartScore = 0;
 }
 

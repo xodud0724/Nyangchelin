@@ -134,6 +134,12 @@ public class NoteSpawner : MonoBehaviour
         // note 생성 횟수 1 ~ 7 중 랜덤 (물고기 grade에 따라 조정)
         noteCount = UnityEngine.Random.Range(1, maxNoteCount);
 
+        // pattern 초기화
+        for (int i = 0; i < slotCount; i++)
+        {
+            pattern[i] = i;
+        }
+
         // noteCount 개의 시간 slot 을 랜덤으로 뽑음
         for (int i = 0; i < noteCount; i++)
         {
