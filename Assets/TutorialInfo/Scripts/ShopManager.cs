@@ -52,6 +52,8 @@ public class ShopManager : MonoBehaviour
     // 상점 열기, Onclick 에 연결
     public void OpenShop()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         dimPanel3.SetActive(true);
         shopPanel.SetActive(true);
     }
@@ -68,6 +70,8 @@ public class ShopManager : MonoBehaviour
     // 희귀 미끼 구매 창 띄우기, OnClick 에 연결
     public void TouchRareBait()
     {
+        SoundEffectManager.instance.PlayClick();
+
         currentItem = items[(int)ItemType.RareBait];
         ShowConfirmPopup();
     }
@@ -75,6 +79,8 @@ public class ShopManager : MonoBehaviour
     // 체력 물약 구매 창 띄우기, OnClick 에 연결
     public void TouchHpPotion()
     {
+        SoundEffectManager.instance.PlayClick();
+
         currentItem = items[(int)ItemType.HpPotion];
         ShowConfirmPopup();
     }
@@ -82,6 +88,8 @@ public class ShopManager : MonoBehaviour
     // 낚싯대 구매 창 띄우기, OnClick 에 연결
     public void TouchFishingRod()
     {
+        SoundEffectManager.instance.PlayClick();
+        
         currentItem = items[(int)ItemType.FishingRod];
         ShowConfirmPopup();
     }
@@ -108,7 +116,9 @@ public class ShopManager : MonoBehaviour
 
     // 구매 확정, OnClick 에 연결
     public void TryPurchase()
-    {   
+    {
+        SoundEffectManager.instance.PlayYes();
+
         // 희귀 미끼 구매한 상태라면 구매 취소
         bool hasPurchased = FishingManager.instance.hasPurchasedRareBait;
         if (currentItem.type == ItemType.RareBait && hasPurchased)
@@ -188,6 +198,8 @@ public class ShopManager : MonoBehaviour
     // 아이템 획득 메시지 숨김, OnClick 에 연결
     public void HideGetItemPopup()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         getItemPopup.SetActive(false);
     }
     
@@ -205,6 +217,8 @@ public class ShopManager : MonoBehaviour
     // 희귀 미끼 구매 이력 메시지 숨김, OnClick 에 연결
     public void HideMaxRareBaitPopup()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         maxRareBaitPopup.SetActive(false);
     }
 
@@ -222,6 +236,8 @@ public class ShopManager : MonoBehaviour
     // 낚싯대 등급 최대 메시지 숨김, OnClick 에 연결
     public void HideMaxFishingRodGradePopup()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         maxFishingGradePopup.SetActive(false);
     }
 
@@ -239,6 +255,8 @@ public class ShopManager : MonoBehaviour
     // 코인 부족 메시지 숨김, OnClick 에 연결
     public void HideNotEnoughCoinPopup()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         notEnoughCoinPopup.SetActive(false);
     }
 }

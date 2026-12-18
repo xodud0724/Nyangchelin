@@ -11,7 +11,7 @@ public class NoteSpawner : MonoBehaviour
     [SerializeField] private float minSpawnPosY = 4f;
     [SerializeField] private float maxSpawnPosY = 6f;
 
-    [SerializeField] private AudioSource soundEffect;
+    [SerializeField] private AudioSource soundEffect_NoteSpawn;
     [SerializeField] private double soundEffectOffset1 = 0.2;
     [SerializeField] private double soundEffectOffset2 = 0.02;
 
@@ -54,7 +54,7 @@ public class NoteSpawner : MonoBehaviour
     void OnDisable()
     {
         // 예약된 효과음 취소
-        soundEffect.Stop();
+        soundEffect_NoteSpawn.Stop();
 
         Note[] remainingNotes = FindObjectsByType<Note>(FindObjectsSortMode.None);
         foreach (Note note in remainingNotes)
@@ -75,7 +75,7 @@ public class NoteSpawner : MonoBehaviour
         // spawn 직전에 효과음 재생 예약
         if (!soundEffectScheduled && now >= spawnTime - soundEffectOffset1)
         {
-            soundEffect.PlayScheduled(spawnTime - (soundEffectOffset2 + syncOffset));
+            soundEffect_NoteSpawn.PlayScheduled(spawnTime - (soundEffectOffset2 + syncOffset));
             soundEffectScheduled = true;
         }
 

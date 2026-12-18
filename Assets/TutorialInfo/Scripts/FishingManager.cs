@@ -107,6 +107,8 @@ public class FishingManager : MonoBehaviour
     // 낚시 시작 상태로 OnCllick 에 연결
     public void StartFishing()
     {
+        SoundEffectManager.instance.PlayFootprint();
+
         // 미끼 개수 부족한 경우
         if (baitCount <= 0)
         {
@@ -157,6 +159,8 @@ public class FishingManager : MonoBehaviour
     public void SetTimingResult(TapGrade grade)
     {
         Debug.Log($"{(int)grade} 스타 급의 물고기가 느껴진다!");
+
+        SoundEffectManager.instance.PlayBite();
 
         // grade 등급 물고기 중 랜덤 info 반환
         fishInfo = fishData.GetRandomInfo(grade);
