@@ -26,6 +26,7 @@ public class PauseManager : MonoBehaviour
     // 일시정지 메뉴 open, OnClick 에 연결
     public void OpenPauseMenu()
     {
+        SoundEffectManager.instance.PlayClick();
         dimPanel2.SetActive(true);
 
         ContinueButton.SetActive(true);

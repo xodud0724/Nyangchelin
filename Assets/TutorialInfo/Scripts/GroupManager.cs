@@ -56,10 +56,12 @@ public class GroupManager : MonoBehaviour
 
     public void ShowPlay()
     {
+        SoundEffectManager.instance.PlayStart();
+    
         titleGroup.SetActive(false);
         lobbyGroup.SetActive(false);
         playGroup.SetActive(true);
-
+    
         // 일단 bgm이 끊어지지 않도록 주석처리
         // BGMManager.instance.PlayMainBGM(1);
     }
